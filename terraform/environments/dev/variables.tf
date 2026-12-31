@@ -38,11 +38,15 @@ variable "allowed_origins" {
   ]
 }
 
-# GitHub Actions OIDC 用: 対象リポジトリ（owner/repo 形式）
+# GitHub Actions OIDC 用: sub クレームのリポジトリ部分。
+# 2026-07-15 以降に作成・リネームされたリポジトリは immutable subject になり、
+# sub が "repo:<owner>@<owner_id>/<repo>@<repo_id>:..." 形式で発行される。
+# 実際の値は `gh api repos/<owner>/<repo>/actions/oidc/customization/sub` の
+# sub_claim_prefix（先頭の "repo:" を除いた部分）で確認できる。
 variable "github_repository" {
   type        = string
-  description = "OIDC でロールを引き受けられる GitHub リポジトリ（owner/repo）"
-  default     = "makotonic999/portfolio"
+  description = "OIDC sub のリポジトリ部分（immutable 形式: owner@OWNER_ID/repo@REPO_ID）"
+  default     = "makotonic999@226275451/portfolio@1324741049"
 }
 
 # OIDC でロールを引き受けられる ref（ブランチ）の一覧。

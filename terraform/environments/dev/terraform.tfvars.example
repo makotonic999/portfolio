@@ -30,8 +30,9 @@ contact_email = "you@example.com"
 #   "https://www.example.com",
 # ]
 
-# OIDC でロールを引き受けられる GitHub リポジトリ（owner/repo）
-# github_repository = "your-account/your-repo"
+# OIDC sub のリポジトリ部分（immutable 形式: owner@OWNER_ID/repo@REPO_ID）
+# 確認: gh api repos/<owner>/<repo>/actions/oidc/customization/sub
+# github_repository = "your-account@12345678/your-repo@987654321"
 
 # デプロイを許可する Git ref
 # github_deploy_refs = ["refs/heads/main"]
